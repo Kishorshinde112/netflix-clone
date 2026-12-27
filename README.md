@@ -158,7 +158,6 @@ Backend tests cover private authentication, account isolation, stale account req
 | `GET /api/episodes/{id}` | Normalized season and episode lists |
 | `GET /api/sources/{id}?season=2&episode=1` | Validate selection, list safe available sources; no raw source credentials returned |
 | `GET /api/stream/{id}?season=2&episode=1&quality=auto&source_id=...` | Resolve a chosen source, proxy URL and source-provided captions |
-| `GET /download/{id}?season=2&episode=1&quality=auto&source_id=...` | Progressive MP4 transfer; supports validated Range/If-Range |
 | `GET/POST/DELETE /api/connection` | Source connection status / normal account connection / disconnect |
 | `GET/PUT/DELETE /library` | Separate application watchlist and progress (DELETE uses `/library/{key}`) |
 
@@ -205,3 +204,22 @@ The setup command will not overwrite an existing `.env.local`. `npm run credenti
 - Dated `/other/YYYY/MM/DD/` notice paths are filtered without treating a title like Red Notice as an ad.
 - The tested series still had no exact direct metadata links, and the latest inspected guest response had no usable signed-media cookie. Full episode playback has not been established.
 - A proposed live test forwarding a source media cookie to a derived external CDN was rejected by automatic approval review. It was not repeated; no cookie-derived CDN resolution was added. That live signed-media check remains pending explicit authorization and a usable source response.
+
+## Updated Configuration for Heroku Multi-Process Deployment
+
+For multi-process deployment on Heroku:
+
+1. Create a `Procfile` with:
+```
+web: node scripts/heroku-start.js
+vyla: cd services/vyla && node server.js
+```
+
+2. Ensure your Heroku config vars include:
+```
+MEDIA_PROVIDER=vyla
+VYLA_BASE_URL=http://localhost:7860
+TMDB_API_KEY=your-tmdb-api-key-here
+```
+
+3. Make sure both processes are running properly in your Heroku deployment.
