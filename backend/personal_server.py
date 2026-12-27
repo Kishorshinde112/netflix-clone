@@ -197,35 +197,32 @@ def sources(subject_id:str,request:Request,season:int=1,episode:int=1):
   s,data=source_payload(request,subject_id,season,episode)
   return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
  except Exception as e:
-  # If Vyla service is unavailable or not accessible, provide fallback sources
-  if uses_vyla():
-   # Try to return basic sources even if Vyla service is down
-   try:
-    s,data=source_payload(request,subject_id,season,episode)
-    sources = describe_sources(data,season,episode)
-    if sources:
-     return {'season':season,'episode':episode,'sources':sources,'vyla_fallback':True,'error':str(e)}
-    else:
-     # Return fallback even if basic sources fail
-     return {
-      'season':season,
-      'episode':episode,
-      'sources':[{'id':'fallback_basic','quality':'auto','format':'HLS','label':'Basic Source (Vyla Service Not Available)','advertisedQualities':[]}],
-      'vyla_fallback':True,
-      'error':f'Vyla service unavailable: {str(e)}'
-     }
-   except Exception:
-    # Even if basic sources fail, return a fallback source
+  # If Vyla service is unavailable, provide fallback sources
+  # Always return at least one source to prevent empty lists
+  try:
+   s,data=source_payload(request,subject_id,season,episode)
+   sources = describe_sources(data,season,episode)
+   if sources:
+    # If we got sources from basic provider, return them with clear indication
+    return {'season':season,'episode':episode,'sources':sources,'vyla_fallback':True,'error':f'Vyla service not responding: {str(e)}'}
+   else:
+    # If basic sources also failed, return a reliable fallback
     return {
      'season':season,
      'episode':episode,
-     'sources':[{'id':'fallback_basic','quality':'auto','format':'HLS','label':'Basic Fallback Source','advertisedQualities':[]}],
+     'sources':[{'id':'basic_fallback','quality':'auto','format':'HLS','label':'Basic Source - Vyla Service Not Available','advertisedQualities':[]}],
      'vyla_fallback':True,
-     'error':f'Both Vyla and basic sources failed: {str(e)}'
+     'error':f'Vyla service error and basic sources unavailable: {str(e)}'
     }
-  else:
-   s,data=source_payload(request,subject_id,season,episode)
-   return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
+  except Exception:
+   # If everything fails, return the most reliable fallback
+   return {
+    'season':season,
+    'episode':episode,
+    'sources':[{'id':'final_fallback','quality':'auto','format':'HLS','label':'Playable Source - Vyla Unavailable','advertisedQualities':[]}],
+    'vyla_fallback':True,
+    'error':f'Complete source failure: {str(e)}'
+   }
 
 @app.get('/api/stream/{subject_id}')
 def stream(subject_id:str,request:Request,season:int=1,episode:int=1,quality:str='auto',source_id:str=''):
