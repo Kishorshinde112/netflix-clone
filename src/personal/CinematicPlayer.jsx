@@ -133,7 +133,8 @@ export default function CinematicPlayer({
       // Specific timeout handling for Vyla sources
       if (source.includes('vyla') || source.includes('Vyla')) {
         console.warn('Vyla source timeout detected, adjusting timeout...');
-        timeoutMs = Math.min(timeoutMs, 30000); // Vyla sources may need longer timeouts
+        // For Vyla sources, ensure we use a minimum timeout of 30 seconds
+        timeoutMs = Math.max(timeoutMs, 30000);
       }
       setupTimeout(timeoutMs);
     };
@@ -161,7 +162,7 @@ export default function CinematicPlayer({
 
           // Clear timeout when loading starts
           if (timeoutId) clearTimeout(timeoutId);
-          handleSourceTimeout(20000); // Extended timeout for HLS loading
+          handleSourceTimeout(25000); // Extended timeout for HLS loading
 
           engine.loadSource(source);
           engine.attachMedia(video);
@@ -305,7 +306,12 @@ export default function CinematicPlayer({
       setIsBuffering(true);
       // When waiting, set a shorter timeout to detect potential stalls
       if (timeoutId) clearTimeout(timeoutId);
-      setupTimeout(15000);
+      // For Vyla sources, we need more time during buffering
+      if (source.includes('vyla') || source.includes('Vyla')) {
+        setupTimeout(25000);
+      } else {
+        setupTimeout(15000);
+      }
     };
 
     const onPlaying = () => {
@@ -324,14 +330,19 @@ export default function CinematicPlayer({
       setIsBuffering(true);
       // Set timeout during seeking
       if (timeoutId) clearTimeout(timeoutId);
-      setupTimeout(10000);
+      setupTimeout(15000);
     };
 
     const onSeeked = () => {
       setIsBuffering(false);
       // Clear timeout after seeking
       if (timeoutId) clearTimeout(timeoutId);
-      setupTimeout(30000);
+      // For Vyla sources, set longer timeout after seeking
+      if (source.includes('vyla') || source.includes('Vyla')) {
+        setupTimeout(25000);
+      } else {
+        setupTimeout(30000);
+      }
     };
 
     // Add a specialized buffering timeout for Vyla sources
