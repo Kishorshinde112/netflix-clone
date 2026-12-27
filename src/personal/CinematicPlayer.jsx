@@ -133,14 +133,14 @@ export default function CinematicPlayer({
       // Specific timeout handling for Vyla sources
       if (source.includes('vyla') || source.includes('Vyla')) {
         console.warn('Vyla source timeout detected, adjusting timeout...');
-        timeoutMs = Math.min(timeoutMs, 20000); // Vyla sources may need longer timeouts
+        timeoutMs = Math.min(timeoutMs, 30000); // Vyla sources may need longer timeouts
       }
       setupTimeout(timeoutMs);
     };
 
     (async () => {
       // Set initial timeout for connection
-      handleSourceTimeout(10000);
+      handleSourceTimeout(15000);
 
       if (/hls|m3u8/i.test(format) || /\.m3u8(?:\?|$)/i.test(source)) {
         const { default: Hls } = await import('hls.js');
@@ -152,18 +152,23 @@ export default function CinematicPlayer({
             // Add timeout configurations
             maxBufferSize: 60 * 1000 * 1000, // 60MB buffer
             maxBufferLength: 30, // seconds
-            maxMaxBufferLength: 60 // seconds
+            maxMaxBufferLength: 60, // seconds
+            // Vyla-specific configurations
+            backBufferLength: 30,
+            liveSyncDuration: 2,
+            liveMaxLatencyDuration: 10
           });
 
           // Clear timeout when loading starts
           if (timeoutId) clearTimeout(timeoutId);
-          handleSourceTimeout(15000); // Extended timeout for HLS loading
+          handleSourceTimeout(20000); // Extended timeout for HLS loading
 
           engine.loadSource(source);
           engine.attachMedia(video);
 
           // Handle HLS errors
           engine.on(Hls.Events.ERROR, (_, data) => {
+            console.warn('HLS Error:', data);
             if (data.fatal) {
               if (data.type === Hls.ErrorTypes.NETWORK_ERROR && fallbackRef.current) {
                 triggerFallback('HLS network error. Switching to alternative source…');
@@ -182,6 +187,11 @@ export default function CinematicPlayer({
           engine.on(Hls.Events.MANIFEST_PARSED, () => {
             if (timeoutId) clearTimeout(timeoutId);
             handleSourceTimeout(30000); // Extended timeout for content loading
+          });
+
+          // Handle level switch for better quality management
+          engine.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
+            console.log('HLS Level Switched:', data.level);
           });
 
           engine.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, data) => {
@@ -212,7 +222,7 @@ export default function CinematicPlayer({
 
         // Set timeout for DASH initialization
         if (timeoutId) clearTimeout(timeoutId);
-        handleSourceTimeout(15000); // Extended timeout for DASH
+        handleSourceTimeout(20000); // Extended timeout for DASH
 
         engine.initialize(video, source, false);
         engine.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
@@ -222,6 +232,7 @@ export default function CinematicPlayer({
           // setAudioTracks(tracks); // Also handled from props
         });
         engine.on(dashjs.MediaPlayer.events.ERROR, (_, data) => {
+          console.warn('DASH Error:', data);
           if (data.error && data.error.message.includes('manifest')) {
             triggerFallback('DASH manifest error. Switching to alternative source…');
           } else {
@@ -241,7 +252,7 @@ export default function CinematicPlayer({
       } else {
         // For direct sources, set a reasonable timeout
         if (timeoutId) clearTimeout(timeoutId);
-        handleSourceTimeout(10000);
+        handleSourceTimeout(15000);
         video.src = source;
       }
 
@@ -368,6 +379,14 @@ export default function CinematicPlayer({
       // Add specific Vyla-related error handling
       if (source.includes('vyla') || source.includes('Vyla')) {
         errorMessage += ' This might be a Vyla-specific connection issue. Try refreshing or selecting another source.';
+        // For Vyla sources, we should be more specific about the type of network error
+        if (video.error?.message) {
+          if (video.error.message.includes('timeout') || video.error.message.includes('timed out')) {
+            errorMessage += ' The Vyla stream timed out. This may be due to network instability or server issues.';
+          } else if (video.error.message.includes('network') || video.error.message.includes('connection')) {
+            errorMessage += ' Network connectivity issue with Vyla service. Please check your connection.';
+          }
+        }
       }
 
       triggerFallback(errorMessage);

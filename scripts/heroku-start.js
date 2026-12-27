@@ -35,7 +35,7 @@ setTimeout(() => {
     console.log(`Main app exited with code ${code}`);
     process.exit(code);
   });
-}, 3000);
+}, 5000);
 
 // Handle shutdown
 process.on('SIGTERM', () => {
