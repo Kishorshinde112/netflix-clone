@@ -164,6 +164,23 @@ Backend tests cover private authentication, account isolation, stale account req
 
 All these routes require the private application session. Authentication, source and media responses are not cached by the service worker. Source credentials are never written into offline library/download jobs.
 
+## Cinematic Player Features
+
+The application includes an enhanced cinematic player with the following capabilities:
+
+- **Multiple Streaming Formats**: Support for HLS (.m3u8), DASH (.mpd), and MP4 streams
+- **Advanced Controls**: Full playback controls with play/pause, skip, volume, and progress
+- **Quality Selection**: Automatic quality selection and manual quality switching for adaptive streams
+- **Audio & Subtitle Support**: Multiple language audio tracks and subtitle options
+- **Playback Speed**: Adjustable playback speeds from 0.5x to 2x
+- **Fullscreen Mode**: Fullscreen playback with native browser support
+- **Error Handling**: Automatic fallback to alternative sources when primary stream fails
+- **Keyboard Shortcuts**: Comprehensive keyboard navigation and controls
+- **Responsive Design**: Adapts to different screen sizes and devices
+- **Settings Panel**: Access to all playback options in a unified settings interface
+
+The cinematic player is built to provide a premium viewing experience that matches modern streaming services while maintaining compatibility with various media providers and streaming formats.
+
 ## Optional local demo login
 
 After installing the dependencies above, on a fresh extraction:
