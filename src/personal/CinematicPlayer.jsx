@@ -97,6 +97,7 @@ export default function CinematicPlayer({
     let engine;
     let lastProgressTime = 0;
     let disposed = false;
+    let timeoutId;
 
     setError('');
     setIsBuffering(true);
@@ -119,14 +120,49 @@ export default function CinematicPlayer({
     };
     triggerFallbackRef.current = triggerFallback;
 
+    const setupTimeout = (timeoutMs = 10000) => {
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        if (!disposed) {
+          triggerFallback('Source connection timeout. Trying alternative source…');
+        }
+      }, timeoutMs);
+    };
+
+    const handleSourceTimeout = (timeoutMs = 10000) => {
+      // Specific timeout handling for Vyla sources
+      if (source.includes('vyla') || source.includes('Vyla')) {
+        console.warn('Vyla source timeout detected, adjusting timeout...');
+        timeoutMs = Math.min(timeoutMs, 20000); // Vyla sources may need longer timeouts
+      }
+      setupTimeout(timeoutMs);
+    };
+
     (async () => {
+      // Set initial timeout for connection
+      handleSourceTimeout(10000);
+
       if (/hls|m3u8/i.test(format) || /\.m3u8(?:\?|$)/i.test(source)) {
         const { default: Hls } = await import('hls.js');
         if (disposed) return;
         if (Hls.isSupported()) {
-          engine = new Hls({ enableWorker: true, lowLatencyMode: false });
+          engine = new Hls({
+            enableWorker: true,
+            lowLatencyMode: false,
+            // Add timeout configurations
+            maxBufferSize: 60 * 1000 * 1000, // 60MB buffer
+            maxBufferLength: 30, // seconds
+            maxMaxBufferLength: 60 // seconds
+          });
+
+          // Clear timeout when loading starts
+          if (timeoutId) clearTimeout(timeoutId);
+          handleSourceTimeout(15000); // Extended timeout for HLS loading
+
           engine.loadSource(source);
           engine.attachMedia(video);
+
+          // Handle HLS errors
           engine.on(Hls.Events.ERROR, (_, data) => {
             if (data.fatal) {
               if (data.type === Hls.ErrorTypes.NETWORK_ERROR && fallbackRef.current) {
@@ -136,8 +172,18 @@ export default function CinematicPlayer({
               } else {
                 setError('Playback failed. Reopen the title to refresh its source.');
               }
+            } else if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+              // For non-fatal network errors, try to recover
+              setError('Network connection issues. Retrying...');
             }
           });
+
+          // Handle manifest loaded to clear timeout
+          engine.on(Hls.Events.MANIFEST_PARSED, () => {
+            if (timeoutId) clearTimeout(timeoutId);
+            handleSourceTimeout(30000); // Extended timeout for content loading
+          });
+
           engine.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, data) => {
             const tracks = data.audioTracks.map((t, idx) => ({
               index: idx,
@@ -163,8 +209,16 @@ export default function CinematicPlayer({
         const { default: dashjs } = await import('dashjs');
         if (disposed) return;
         engine = dashjs.MediaPlayer().create();
+
+        // Set timeout for DASH initialization
+        if (timeoutId) clearTimeout(timeoutId);
+        handleSourceTimeout(15000); // Extended timeout for DASH
+
         engine.initialize(video, source, false);
         engine.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
+          // Clear timeout when stream is initialized
+          if (timeoutId) clearTimeout(timeoutId);
+          handleSourceTimeout(30000); // Extended timeout for content loading
           // setAudioTracks(tracks); // Also handled from props
         });
         engine.on(dashjs.MediaPlayer.events.ERROR, (_, data) => {
@@ -185,16 +239,25 @@ export default function CinematicPlayer({
           }
         });
       } else {
+        // For direct sources, set a reasonable timeout
+        if (timeoutId) clearTimeout(timeoutId);
+        handleSourceTimeout(10000);
         video.src = source;
       }
+
       engineRef.current = engine;
     })().catch((error) => {
       console.error('Failed to initialize stream:', error);
+      if (timeoutId) clearTimeout(timeoutId);
       triggerFallback('Could not load stream engine. Trying alternative source…');
     });
 
     // Video event listeners
     const onLoadedMetadata = () => {
+      // Clear timeout when metadata is loaded
+      if (timeoutId) clearTimeout(timeoutId);
+      setupTimeout(30000); // Extended timeout for content loading
+
       setDuration(video.duration || 0);
       if (resume > 0 && resume < video.duration - 10) {
         video.currentTime = resume;
@@ -216,16 +279,59 @@ export default function CinematicPlayer({
       }
     };
 
-    const onPlay = () => setIsPlaying(true);
+    const onPlay = () => {
+      setIsPlaying(true);
+      // Clear timeout on play
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+
     const onPause = () => {
       setIsPlaying(false);
       setShowControls(true);
     };
-    const onWaiting = () => setIsBuffering(true);
-    const onPlaying = () => setIsBuffering(false);
-    const onCanPlay = () => setIsBuffering(false);
-    const onSeeking = () => setIsBuffering(true);
-    const onSeeked = () => setIsBuffering(false);
+
+    const onWaiting = () => {
+      setIsBuffering(true);
+      // When waiting, set a shorter timeout to detect potential stalls
+      if (timeoutId) clearTimeout(timeoutId);
+      setupTimeout(15000);
+    };
+
+    const onPlaying = () => {
+      setIsBuffering(false);
+      // Clear timeout when playing
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+
+    const onCanPlay = () => {
+      setIsBuffering(false);
+      // Clear timeout when ready to play
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+
+    const onSeeking = () => {
+      setIsBuffering(true);
+      // Set timeout during seeking
+      if (timeoutId) clearTimeout(timeoutId);
+      setupTimeout(10000);
+    };
+
+    const onSeeked = () => {
+      setIsBuffering(false);
+      // Clear timeout after seeking
+      if (timeoutId) clearTimeout(timeoutId);
+      setupTimeout(30000);
+    };
+
+    // Add a specialized buffering timeout for Vyla sources
+    const handleBufferingTimeout = () => {
+      if (source.includes('vyla') || source.includes('Vyla')) {
+        // Vyla sources may need longer timeouts during buffering
+        if (timeoutId) clearTimeout(timeoutId);
+        setupTimeout(20000);
+      }
+    };
+
     const onEnded = () => {
       setIsPlaying(false);
       setShowControls(true);
@@ -233,10 +339,14 @@ export default function CinematicPlayer({
         onNextEpisode();
       }
     };
+
     const onError = () => {
       // More specific error handling
       const errorCode = video.error?.code;
       let errorMessage = 'Playback failed. ';
+
+      // Clear timeout on error
+      if (timeoutId) clearTimeout(timeoutId);
 
       switch (errorCode) {
         case 1:
@@ -253,6 +363,11 @@ export default function CinematicPlayer({
           break;
         default:
           errorMessage += 'Unknown playback error.';
+      }
+
+      // Add specific Vyla-related error handling
+      if (source.includes('vyla') || source.includes('Vyla')) {
+        errorMessage += ' This might be a Vyla-specific connection issue. Try refreshing or selecting another source.';
       }
 
       triggerFallback(errorMessage);
@@ -274,6 +389,7 @@ export default function CinematicPlayer({
 
     return () => {
       disposed = true;
+      if (timeoutId) clearTimeout(timeoutId);
       progressCallback.current?.(video.currentTime, video.duration);
       video.removeEventListener('loadedmetadata', onLoadedMetadata);
       video.removeEventListener('timeupdate', onTimeUpdate);
