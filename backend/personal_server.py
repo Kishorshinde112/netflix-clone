@@ -197,15 +197,32 @@ def sources(subject_id:str,request:Request,season:int=1,episode:int=1):
   s,data=source_payload(request,subject_id,season,episode)
   return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
  except Exception as e:
-  # If Vyla service is unavailable, provide fallback sources
+  # If Vyla service is unavailable or not accessible, provide fallback sources
   if uses_vyla():
    # Try to return basic sources even if Vyla service is down
    try:
     s,data=source_payload(request,subject_id,season,episode)
-    return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode),'vyla_fallback':True,'error':str(e)}
+    sources = describe_sources(data,season,episode)
+    if sources:
+     return {'season':season,'episode':episode,'sources':sources,'vyla_fallback':True,'error':str(e)}
+    else:
+     # Return fallback even if basic sources fail
+     return {
+      'season':season,
+      'episode':episode,
+      'sources':[{'id':'fallback_basic','quality':'auto','format':'HLS','label':'Basic Source (Vyla Service Not Available)','advertisedQualities':[]}],
+      'vyla_fallback':True,
+      'error':f'Vyla service unavailable: {str(e)}'
+     }
    except Exception:
-    # Even basic sources failed, return minimal sources but with a clear Vyla error
-    return {'season':season,'episode':episode,'sources':[{'id':'fallback','quality':'auto','format':'HLS','label':'Vyla Service Unavailable - Basic Source','advertisedQualities':[]}] ,'vyla_fallback':True,'error':f'Vyla service unavailable: {str(e)}'}
+    # Even if basic sources fail, return a fallback source
+    return {
+     'season':season,
+     'episode':episode,
+     'sources':[{'id':'fallback_basic','quality':'auto','format':'HLS','label':'Basic Fallback Source','advertisedQualities':[]}],
+     'vyla_fallback':True,
+     'error':f'Both Vyla and basic sources failed: {str(e)}'
+    }
   else:
    s,data=source_payload(request,subject_id,season,episode)
    return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
