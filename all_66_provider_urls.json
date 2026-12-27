@@ -1,0 +1,901 @@
+[
+  {
+    "id": "1shows",
+    "domains": [
+      "https://www.1shows.org",
+      "https://api.viduki.net",
+      "https://api.themoviedb.org",
+      "https://pixeldrain.com",
+      "https://streamtape.com",
+      "https://gd.kmhd.eu"
+    ],
+    "apiUrls": [
+      "https://www.1shows.org",
+      "https://api.viduki.net",
+      "https://pixeldrain.com/api/file/",
+      "https://streamtape.com/e/",
+      "https://gd.kmhd.eu/file/"
+    ]
+  },
+  {
+    "id": "4khdhub",
+    "domains": [
+      "https://4khdhub.click",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://4khdhub.click"
+    ]
+  },
+  {
+    "id": "allanime",
+    "domains": [
+      "https://allanime.day",
+      "https://api.allanime.day",
+      "https://allmanga.to",
+      "https://youtu-chan.com",
+      "https://arm.haglund.dev",
+      "https://graphql.anilist.co",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://allanime.day",
+      "https://api.allanime.day/api",
+      "https://allmanga.to",
+      "https://youtu-chan.com",
+      "https://arm.haglund.dev/api/v2/themoviedb?id="
+    ]
+  },
+  {
+    "id": "allmovieland",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://allmovieland.you"
+    ],
+    "apiUrls": [
+      "https://allmovieland.you",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "allwish",
+    "domains": [
+      "https://all-wish.me",
+      "https://api.themoviedb.org",
+      "https://megaplay.buzz",
+      "https://player.sgsgsgsr.site"
+    ],
+    "apiUrls": [
+      "https://all-wish.me",
+      "https://megaplay.buzz/",
+      "https://megaplay.buzz/stream/getSources?id=",
+      "https://megaplay.buzz",
+      "https://player.sgsgsgsr.site/"
+    ]
+  },
+  {
+    "id": "anidb",
+    "domains": [
+      "https://anidb.app",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://anidb.app"
+    ]
+  },
+  {
+    "id": "anikototv",
+    "domains": [
+      "https://api4.thetvdb.com",
+      "https://api.themoviedb.org",
+      "https://graphql.anilist.co",
+      "https://arm.haglund.dev",
+      "https://aiometadata.elfhosted.com"
+    ],
+    "apiUrls": [
+      "https://graphql.anilist.co",
+      "https://arm.haglund.dev/api/v2/tmdb?id=",
+      "https://aiometadata.elfhosted.com/stremio/80d082c4-6e99-4c97-a67d-3d9e242685ce/meta/series/"
+    ]
+  },
+  {
+    "id": "anime-sama",
+    "domains": [
+      "https://video.sibnet.ru",
+      "https://vidmoly.me",
+      "https://streamtape.com",
+      "https://sendvid.com",
+      "https://www.myvi.ru",
+      "https://younetu.org",
+      "https://vidoza.net",
+      "https://npms.io",
+      "https://api.themoviedb.org",
+      "https://www.themoviedb.org",
+      "https://arm.haglund.dev",
+      "https://v3-cinemeta.strem.io",
+      "https://anime-sama.to",
+      "https://lodash.com",
+      "https://openjsf.org",
+      "http://underscorejs.org"
+    ],
+    "apiUrls": [
+      "https://video.sibnet.ru/",
+      "https://video.sibnet.ru",
+      "https://vidmoly.me/",
+      "https://vidmoly.me",
+      "https://streamtape.com/"
+    ]
+  },
+  {
+    "id": "animedekho",
+    "domains": [
+      "https://animedekho.app",
+      "https://api.themoviedb.org",
+      "https://short.icu",
+      "https://abyssplayer.com",
+      "https://playhydrax.com",
+      "https://enc-dec.app",
+      "https://blakiteapi.xyz"
+    ],
+    "apiUrls": [
+      "https://animedekho.app",
+      "https://animedekho.app/",
+      "https://short.icu",
+      "https://abyssplayer.com",
+      "https://playhydrax.com"
+    ]
+  },
+  {
+    "id": "animekai",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://www3.anikai.cc"
+    ],
+    "apiUrls": [
+      "https://www3.anikai.cc",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "animepahe",
+    "domains": [
+      "https://animepahe.pw",
+      "https://animepahe.com",
+      "https://animepahe.org",
+      "https://api.themoviedb.org",
+      "https://id-mapping-api-malid.hf.space",
+      "https://api.jikan.moe",
+      "https://kwik.cx",
+      "https://pahe.win"
+    ],
+    "apiUrls": [
+      "https://animepahe.pw",
+      "https://animepahe.com",
+      "https://animepahe.org",
+      "https://id-mapping-api-malid.hf.space/api/resolve?id=",
+      "https://api.jikan.moe/v4/anime/"
+    ]
+  },
+  {
+    "id": "animesalt",
+    "domains": [
+      "https://animesalt.cx",
+      "https://api.themoviedb.org",
+      "https://short.icu",
+      "https://abyssplayer.com",
+      "https://playhydrax.com",
+      "https://enc-dec.app"
+    ],
+    "apiUrls": [
+      "https://animesalt.cx",
+      "https://short.icu",
+      "https://abyssplayer.com",
+      "https://playhydrax.com",
+      "https://playhydrax.com/"
+    ]
+  },
+  {
+    "id": "animetsu",
+    "domains": [
+      "https://animetsu.live",
+      "https://swiftstream.top",
+      "https://graphql.anilist.co",
+      "https://api.themoviedb.org",
+      "https://api4.thetvdb.com",
+      "https://aiometadata.elfhosted.com"
+    ],
+    "apiUrls": [
+      "https://animetsu.live/v2/api",
+      "https://swiftstream.top/proxy",
+      "https://animetsu.live/",
+      "https://animetsu.live/favicon.ico",
+      "https://graphql.anilist.co"
+    ]
+  },
+  {
+    "id": "animeworld",
+    "domains": [
+      "https://watchanimeworld.top",
+      "https://play.zephyrix.top",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://watchanimeworld.top",
+      "https://play.zephyrix.top"
+    ]
+  },
+  {
+    "id": "animezey",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://1.animezey23112022.workers.dev"
+    ],
+    "apiUrls": [
+      "https://1.animezey23112022.workers.dev/",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "anizone",
+    "domains": [
+      "https://anizone.to",
+      "https://api.themoviedb.org",
+      "https://v3-cinemeta.strem.io",
+      "https://cinemeta-live.strem.io",
+      "https://arm.haglund.dev",
+      "https://api.ani.zip",
+      "https://api.jikan.moe"
+    ],
+    "apiUrls": [
+      "https://anizone.to",
+      "https://anizone.to/",
+      "https://v3-cinemeta.strem.io/meta/series/",
+      "https://cinemeta-live.strem.io/meta/series/",
+      "https://arm.haglund.dev/api/v2/imdb?id="
+    ]
+  },
+  {
+    "id": "castle",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://api.hlowb.com"
+    ],
+    "apiUrls": [
+      "https://api.hlowb.com",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "cineby",
+    "domains": [
+      "https://api.speedracelight.com",
+      "https://www.cineby.at",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://api.speedracelight.com",
+      "https://www.cineby.at/",
+      "https://www.cineby.at"
+    ]
+  },
+  {
+    "id": "cinefreak",
+    "domains": [
+      "https://cinefreak.nl",
+      "https://new5.cinecloud.site",
+      "https://pub-",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://cinefreak.nl",
+      "https://new5.cinecloud.site",
+      "https://pub-",
+      "https://cinefreak.nl/wp-content/uploads/2024/08/cropped-cgk-192x192.png"
+    ]
+  },
+  {
+    "id": "cinemacity",
+    "domains": [
+      "https://animemapping.realbestia.com",
+      "https://api.themoviedb.org",
+      "https://cinemacity.cc"
+    ],
+    "apiUrls": [
+      "https://animemapping.realbestia.com",
+      "https://cinemacity.cc/"
+    ]
+  },
+  {
+    "id": "ctgmovies",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://ctgmovies.com",
+      "https://cockpit.103.109.92.178.nip.io"
+    ],
+    "apiUrls": [
+      "https://ctgmovies.com",
+      "https://cockpit.103.109.92.178.nip.io/api/v1",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "dahmermovies-4k",
+    "domains": [
+      "https://a.111477.xyz",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://a.111477.xyz"
+    ]
+  },
+  {
+    "id": "dahmermovies",
+    "domains": [
+      "https://a.111477.xyz",
+      "https://p.111477.xyz",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://a.111477.xyz",
+      "https://p.111477.xyz/bulk?u="
+    ]
+  },
+  {
+    "id": "desiflix",
+    "domains": [
+      "https://manifest.desitvhub.eu.org",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://manifest.desitvhub.eu.org"
+    ]
+  },
+  {
+    "id": "dooflix",
+    "domains": [
+      "https://panel.watchkaroabhi.com",
+      "https://molop.art"
+    ],
+    "apiUrls": [
+      "https://panel.watchkaroabhi.com",
+      "https://molop.art/"
+    ]
+  },
+  {
+    "id": "einthusan",
+    "domains": [
+      "https://einthusan.asaddon.com",
+      "https://einthusan.tv",
+      "https://api.themoviedb.org",
+      "https://cdn2.einthusan.io"
+    ],
+    "apiUrls": [
+      "https://einthusan.asaddon.com",
+      "https://einthusan.tv/account/login/?lang=",
+      "https://einthusan.tv/",
+      "https://cdn2.einthusan.io/etv/content/B"
+    ]
+  },
+  {
+    "id": "fibwatch",
+    "domains": [
+      "https://fibwatch.art",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://fibwatch.art"
+    ]
+  },
+  {
+    "id": "goated",
+    "domains": [
+      "https://api.reallyfast.xyz",
+      "https://goated.cx",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://api.reallyfast.xyz",
+      "https://goated.cx/",
+      "https://goated.cx"
+    ]
+  },
+  {
+    "id": "gramcinema",
+    "domains": [
+      "https://bollywood.eu.org",
+      "https://api.themoviedb.org",
+      "https://tga-hd.api.hashhackers.com"
+    ],
+    "apiUrls": [
+      "https://bollywood.eu.org/",
+      "https://bollywood.eu.org",
+      "https://tga-hd.api.hashhackers.com/mix_media_files/search?q="
+    ]
+  },
+  {
+    "id": "hdghartv",
+    "domains": [
+      "https://hdghartv.cc",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://hdghartv.cc",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "hdhub4u",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://new6.hdhub4u.cl",
+      "https://search.hdhub4u.glass"
+    ],
+    "apiUrls": [
+      "https://new6.hdhub4u.cl",
+      "https://search.hdhub4u.glass/collections/post/documents/search?q=",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "hianime",
+    "domains": [
+      "https://megaplay.buzz",
+      "https://vidwish.live",
+      "https://megacloud.bloggy.click",
+      "https://api.themoviedb.org",
+      "https://id-mapping-api-malid.hf.space",
+      "https://api.jikan.moe"
+    ],
+    "apiUrls": [
+      "https://megaplay.buzz",
+      "https://vidwish.live",
+      "https://megacloud.bloggy.click",
+      "https://id-mapping-api-malid.hf.space/api/resolve?id=",
+      "https://api.jikan.moe/v4/anime?q="
+    ]
+  },
+  {
+    "id": "hindmoviez",
+    "domains": [
+      "https://hindmovie.icu",
+      "https://api.themoviedb.org",
+      "https://mvlink.blog"
+    ],
+    "apiUrls": [
+      "https://hindmovie.icu",
+      "https://mvlink.blog/wp-admin/admin-ajax.php"
+    ]
+  },
+  {
+    "id": "kisskh",
+    "domains": [
+      "https://kisskh.nl",
+      "https://api4.thetvdb.com",
+      "https://api.themoviedb.org",
+      "https://aiometadata.elfhosted.com"
+    ],
+    "apiUrls": [
+      "https://kisskh.nl",
+      "https://aiometadata.elfhosted.com/stremio/80d082c4-6e99-4c97-a67d-3d9e242685ce/meta/series/"
+    ]
+  },
+  {
+    "id": "kurage",
+    "domains": [
+      "https://kurage.live",
+      "https://graphql.anilist.co",
+      "https://arm.haglund.dev",
+      "https://v3-cinemeta.strem.io",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://kurage.live",
+      "https://graphql.anilist.co",
+      "https://arm.haglund.dev/api/v2",
+      "https://v3-cinemeta.strem.io/meta"
+    ]
+  },
+  {
+    "id": "mapple",
+    "domains": [
+      "https://mapple.fun",
+      "https://sub.wyzie.io",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://mapple.fun",
+      "https://sub.wyzie.io",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "moonflix",
+    "domains": [
+      "https://player.moonflix.website",
+      "https://confident-harmony-production-0578.up.railway.app",
+      "https://hvhyu-production.up.railway.app",
+      "https://api.themoviedb.org",
+      "https://series-production-5c1c.up.railway.app"
+    ],
+    "apiUrls": [
+      "https://player.moonflix.website",
+      "https://confident-harmony-production-0578.up.railway.app",
+      "https://hvhyu-production.up.railway.app",
+      "https://series-production-5c1c.up.railway.app/tv/"
+    ]
+  },
+  {
+    "id": "movieblast",
+    "domains": [
+      "https://app.cloud-mb.xyz",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://app.cloud-mb.xyz",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "moviebox",
+    "domains": [
+      "https://api3.aoneroom.com",
+      "https://moviebox.ph",
+      "https://api6.aoneroom.com",
+      "https://api5.aoneroom.com",
+      "https://api4.aoneroom.com",
+      "https://api4sg.aoneroom.com",
+      "https://api.themoviedb.org",
+      "https://apig.inmoviebox.com"
+    ],
+    "apiUrls": [
+      "https://api3.aoneroom.com",
+      "https://moviebox.ph",
+      "https://api6.aoneroom.com",
+      "https://api5.aoneroom.com",
+      "https://api4.aoneroom.com"
+    ]
+  },
+  {
+    "id": "movies4u",
+    "domains": [
+      "https://new2.movies4u.clinic",
+      "https://lucky-star-3059.salman-sohail93.workers.dev",
+      "https://m4uplay.store",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://new2.movies4u.clinic",
+      "https://lucky-star-3059.salman-sohail93.workers.dev",
+      "https://m4uplay.store/",
+      "https://m4uplay.store"
+    ]
+  },
+  {
+    "id": "moviesdrive",
+    "domains": [
+      "https://new4.moviesdrive.christmas",
+      "https://pixeldrain.dev",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://new4.moviesdrive.christmas",
+      "https://pixeldrain.dev/api/file/"
+    ]
+  },
+  {
+    "id": "movieshunt",
+    "domains": [
+      "https://movieshunt.run",
+      "https://abhilinks.site",
+      "https://api.themoviedb.org",
+      "https://vcloud.zip"
+    ],
+    "apiUrls": [
+      "https://movieshunt.run",
+      "https://abhilinks.site",
+      "https://vcloud.zip/"
+    ]
+  },
+  {
+    "id": "moviesmod",
+    "domains": [
+      "https://moviesmod.army",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://moviesmod.army",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "movix",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://api.movix.",
+      "https://movix."
+    ],
+    "apiUrls": [
+      "https://api.movix.",
+      "https://movix."
+    ]
+  },
+  {
+    "id": "nakios",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://api."
+    ],
+    "apiUrls": [
+      "https://api."
+    ]
+  },
+  {
+    "id": "netmirror",
+    "domains": [
+      "https://net52.cc",
+      "https://userver.net52.cc",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://net52.cc",
+      "https://userver.net52.cc/?hee5="
+    ]
+  },
+  {
+    "id": "onlykdrama",
+    "domains": [
+      "https://onlykdrama.shop",
+      "https://www.themoviedb.org",
+      "https://new5.filepress.wiki",
+      "https://drive.google.com"
+    ],
+    "apiUrls": [
+      "https://onlykdrama.shop",
+      "https://new5.filepress.wiki",
+      "https://drive.google.com/uc?id="
+    ]
+  },
+  {
+    "id": "peachify",
+    "domains": [
+      "https://uwu.eat-peach.sbs",
+      "https://usa.eat-peach.sbs",
+      "https://peachify.top",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://uwu.eat-peach.sbs",
+      "https://usa.eat-peach.sbs",
+      "https://peachify.top",
+      "https://peachify.top/"
+    ]
+  },
+  {
+    "id": "persianstremio",
+    "domains": [
+      "https://persianstremio.vercel.app",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://persianstremio.vercel.app"
+    ]
+  },
+  {
+    "id": "playimdb",
+    "domains": [
+      "https://streamdata.vaplayer.ru",
+      "https://nextgencloudfabric.com",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://streamdata.vaplayer.ru/api.php",
+      "https://nextgencloudfabric.com",
+      "https://nextgencloudfabric.com/"
+    ]
+  },
+  {
+    "id": "purstream",
+    "domains": [
+      "https://api.purstream.",
+      "https://purstream.",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://api.purstream.",
+      "https://purstream."
+    ]
+  },
+  {
+    "id": "reanime",
+    "domains": [
+      "https://reanime.to",
+      "https://reanime.cz",
+      "https://reanime.wtf",
+      "https://flixcloud.cc",
+      "https://graphql.anilist.co",
+      "https://arm.haglund.dev",
+      "https://v3-cinemeta.strem.io",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://reanime.to",
+      "https://reanime.cz",
+      "https://reanime.wtf",
+      "https://flixcloud.cc",
+      "https://graphql.anilist.co"
+    ]
+  },
+  {
+    "id": "showbox",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://id-mapping-api-showbox-proxy.hf.space",
+      "https://www.febbox.com"
+    ],
+    "apiUrls": [
+      "https://id-mapping-api-showbox-proxy.hf.space/api/media",
+      "https://www.febbox.com/mbp/to_share_page?box_type=",
+      "https://www.febbox.com/file/file_share_list?share_key=",
+      "https://www.febbox.com/",
+      "https://www.febbox.com/console/video_quality_list?fid="
+    ]
+  },
+  {
+    "id": "topcartoons",
+    "domains": [
+      "https://www.topcartoons.tv",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://www.topcartoons.tv"
+    ]
+  },
+  {
+    "id": "torrentio",
+    "domains": [
+      "https://torrentio.strem.fun",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://torrentio.strem.fun"
+    ]
+  },
+  {
+    "id": "uhdmovies",
+    "domains": [
+      "https://uhdmovies.my",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://uhdmovies.my",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "vegamovies",
+    "domains": [
+      "https://vegamovies.mq",
+      "https://hubcloud.foo",
+      "https://vcloud.zip",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://vegamovies.mq",
+      "https://hubcloud.foo",
+      "https://vcloud.zip"
+    ]
+  },
+  {
+    "id": "videasy",
+    "domains": [
+      "https://api.themoviedb.org",
+      "https://api.speedracelight.com",
+      "https://www.vidking.net"
+    ],
+    "apiUrls": [
+      "https://api.speedracelight.com",
+      "https://www.vidking.net",
+      "https://www.vidking.net/",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "vidfast",
+    "domains": [
+      "https://vidfast.vc",
+      "https://enc-dec.app"
+    ],
+    "apiUrls": [
+      "https://vidfast.vc",
+      "https://enc-dec.app/api",
+      "https://vidfast.vc/"
+    ]
+  },
+  {
+    "id": "vidlink",
+    "domains": [
+      "https://vidlink.pro",
+      "https://enc-dec.app",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://vidlink.pro",
+      "https://enc-dec.app/api",
+      "https://vidlink.pro/"
+    ]
+  },
+  {
+    "id": "vidlove",
+    "domains": [
+      "https://ballerinacappuccinalovestungtungtungsahur.com",
+      "https://player.vidlove.cc",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://ballerinacappuccinalovestungtungtungsahur.com",
+      "https://player.vidlove.cc/",
+      "https://player.vidlove.cc",
+      "https://api.themoviedb.org/3"
+    ]
+  },
+  {
+    "id": "vidrock",
+    "domains": [
+      "https://vidrock.net",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://vidrock.net",
+      "https://vidrock.net/"
+    ]
+  },
+  {
+    "id": "vidsrc",
+    "domains": [
+      "https://whisperingauroras.com",
+      "https://vidsrc.me",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://whisperingauroras.com",
+      "https://vidsrc.me/",
+      "https://vidsrc.me/embed/"
+    ]
+  },
+  {
+    "id": "vixsrc",
+    "domains": [
+      "https://komiknostalgia.id",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://komiknostalgia.id"
+    ]
+  },
+  {
+    "id": "xpass",
+    "domains": [
+      "https://play.xpass.top"
+    ],
+    "apiUrls": [
+      "https://play.xpass.top"
+    ]
+  },
+  {
+    "id": "zinkmovies",
+    "domains": [
+      "https://zinkmovies.wtf",
+      "https://new4.zinkcloud.net",
+      "https://gemma416okl.com",
+      "https://i-arch-400.keymi417exx.com",
+      "https://api.themoviedb.org"
+    ],
+    "apiUrls": [
+      "https://zinkmovies.wtf",
+      "https://new4.zinkcloud.net/server-handler.php",
+      "https://gemma416okl.com/play/",
+      "https://gemma416okl.com",
+      "https://i-arch-400.keymi417exx.com"
+    ]
+  }
+]

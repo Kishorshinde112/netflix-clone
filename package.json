@@ -9,12 +9,13 @@
     "preview": "vite preview --host 0.0.0.0",
     "backend": "node scripts/dev.mjs 8000",
     "start": "node scripts/dev.mjs",
-    "test": "node --test tests/*.test.js",
+    "test": "vitest",
     "setup:local": "node scripts/setup-local.mjs",
     "credentials:local": "node scripts/setup-local.mjs --show",
     "source:vyla": "node scripts/vyla.mjs"
   },
   "dependencies": {
+    "@testing-library/dom": "^10.4.2",
     "dashjs": "^4.7.4",
     "hls.js": "^1.5.0",
     "lucide-react": "^0.468.0",
@@ -22,8 +23,12 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.5.0",
+    "@testing-library/react": "^16.0.1",
     "@vitejs/plugin-react": "^4.3.4",
     "fake-indexeddb": "^6.2.7",
-    "vite": "^6.0.0"
+    "jsdom": "^25.0.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
   }
 }

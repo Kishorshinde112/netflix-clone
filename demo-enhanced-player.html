@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Cinematic Player Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0a0a0a;
+            color: white;
+        }
+        .demo-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #ef3340;
+            text-align: center;
+        }
+        .player-demo {
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(0,0,0,0.7);
+        }
+        .btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: #444;
+        }
+        .btn.primary {
+            background: #ef3340;
+        }
+        .btn.primary:hover {
+            background: #ff4a5a;
+        }
+        .source-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .source-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .source-card.selected {
+            border-color: #ef3340;
+            background: rgba(239, 51, 64, 0.1);
+        }
+        .source-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .source-details {
+            font-size: 14px;
+            color: #ccc;
+        }
+        .source-quality { color: #4ade80; }
+        .source-format { color: #fbbf24; }
+        .source-codec { color: #a78bfa; }
+        .source-size { color: #60a5fa; }
+        .source-bitrate { color: #f87171; }
+        .feature-list {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .feature-list h3 {
+            margin-top: 0;
+            color: #ef3340;
+        }
+        .feature-list ul {
+            padding-left: 20px;
+        }
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+        .credentials {
+            background: rgba(0, 128, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .credentials h3 {
+            margin-top: 0;
+            color: #4ade80;
+        }
+        .credentials p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Enhanced Cinematic Player Demo</h1>
+
+    <div class="demo-container">
+        <h2>Player Features</h2>
+        <div class="feature-list">
+            <ul>
+                <li><strong>Enhanced Source Selection</strong> - Detailed source information with quality, format, codec, size and bitrate</li>
+                <li><strong>Better Error Handling</strong> - Clear error messages and automatic fallback to alternative sources</li>
+                <li><strong>Quality Management</strong> - Easy quality selection controls with visual feedback</li>
+                <li><strong>Audio Controls</strong> - Multiple language audio track selection</li>
+                <li><strong>Improved UI</strong> - Better visual indicators and loading states</li>
+                <li><strong>Responsive Design</strong> - Works on all device sizes</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>Available Sources</h2>
+        <p>With the enhanced player, users can easily compare multiple sources:</p>
+
+        <div class="source-info">
+            <div class="source-card selected">
+                <div class="source-name">Main Stream</div>
+                <div class="source-details">
+                    <div class="source-quality">1080p</div>
+                    <div class="source-format">MP4</div>
+                    <div class="source-codec">H.264</div>
+                    <div class="source-size">1000 MB</div>
+                    <div class="source-bitrate">8000 kbps</div>
+                </div>
+            </div>
+
+            <div class="source-card">
+                <div class="source-name">Backup Stream</div>
+                <div class="source-details">
+                    <div class="source-quality">720p</div>
+                    <div class="source-format">HLS</div>
+                    <div class="source-codec">H.265</div>
+                    <div class="source-size">800 MB</div>
+                </div>
+            </div>
+
+            <div class="source-card">
+                <div class="source-name">Low Bandwidth</div>
+                <div class="source-details">
+                    <div class="source-quality">480p</div>
+                    <div class="source-format">DASH</div>
+                    <div class="source-codec">H.264</div>
+                    <div class="source-size">500 MB</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-demo">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #222;">
+                <div style="text-align: center;">
+                    <div style="font-size: 24px; margin-bottom: 10px;">🎬 Enhanced Player Demo</div>
+                    <div style="font-size: 16px; color: #aaa;">Now with improved source selection</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button class="btn primary">Play</button>
+            <button class="btn">Pause</button>
+            <button class="btn">Settings ⚙️</button>
+            <button class="btn">Fullscreen 📺</button>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>Login Credentials</h2>
+        <div class="credentials">
+            <p><strong>Username:</strong> kishor</p>
+            <p><strong>Password:</strong> tGEB-nZiMRmQBMx3BfvR</p>
+            <p>Or use:</p>
+            <p><strong>Username:</strong> friend</p>
+            <p><strong>Password:</strong> MSrj6ENhn4S3U0MulYs8</p>
+        </div>
+
+        <p><strong>Access the application at:</strong></p>
+        <p>http://localhost:5173</p>
+        <p><em>The enhanced player is already running and ready for testing!</em></p>
+    </div>
+
+    <div class="demo-container">
+        <h2>How to Test</h2>
+        <ol>
+            <li>Open http://localhost:5173 in your browser</li>
+            <li>Login with the credentials above</li>
+            <li>Navigate to a title with multiple sources</li>
+            <li>Click the Settings icon (⚙️) during playback</li>
+            <li>Select "Sources" to view available streams with detailed information</li>
+            <li>Choose the source that best fits your needs</li>
+        </ol>
+    </div>
+</body>
+</html>

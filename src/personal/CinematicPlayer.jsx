@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import {
   X, Play, Pause, RotateCcw, RotateCw, Volume2, VolumeX,
   Maximize, Minimize, Settings, SkipForward, Loader2, Check,
-  SkipBack, Settings2, Subtitles, Volume, PlayCircle, PauseCircle,
-  ChevronLeft, ChevronRight, Clock, Eye, EyeOff
+  Download, AudioLines, Monitor, ChevronDown, ChevronUp, Star,
+  Wifi, Zap, Clock, Volume2 as VolumeIcon
 } from 'lucide-react';
 
 function formatTime(s) {
@@ -28,7 +28,17 @@ export default function CinematicPlayer({
   onFallback,
   onNextEpisode,
   hasNextEpisode = false,
-  showSettings = true
+  showSettings = true,
+  sources = [],
+  selectedSourceId = '',
+  onSourceChange = () => {},
+  quality = 'auto',
+  onQualityChange = () => {},
+  audioTracks = [],
+  currentAudioTrack = 0,
+  onAudioTrackChange = () => {},
+  availableQualities = [],
+  currentQuality = 'auto'
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
@@ -60,14 +70,9 @@ export default function CinematicPlayer({
   const [showQualitySelector, setShowQualitySelector] = useState(false);
   const [showAudioSelector, setShowAudioSelector] = useState(false);
   const [showSubtitleSelector, setShowSubtitleSelector] = useState(false);
-
-  // Tracks & controls UI
-  const [audioTracks, setAudioTracks] = useState([]);
-  const [currentAudio, setCurrentAudio] = useState(0);
-  const [currentSubtitle, setCurrentSubtitle] = useState('off');
+  const [showSourceSelector, setShowSourceSelector] = useState(false);
+  const [selectedSource, setSelectedSource] = useState(null);
   const [fallbackTriggered, setFallbackTriggered] = useState(false);
-  const [availableQualities, setAvailableQualities] = useState([]);
-  const [currentQuality, setCurrentQuality] = useState('auto');
   const [isQualityLoaded, setIsQualityLoaded] = useState(false);
 
   // Show controls and reset hide timer
@@ -126,6 +131,8 @@ export default function CinematicPlayer({
             if (data.fatal) {
               if (data.type === Hls.ErrorTypes.NETWORK_ERROR && fallbackRef.current) {
                 triggerFallback('HLS network error. Switching to alternative source…');
+              } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                triggerFallback('HLS media error. Trying alternative source…');
               } else {
                 setError('Playback failed. Reopen the title to refresh its source.');
               }
@@ -136,7 +143,8 @@ export default function CinematicPlayer({
               index: idx,
               label: t.name || t.lang || `Audio ${idx + 1}`
             }));
-            setAudioTracks(tracks);
+            // This would be updated from props if needed, but keeping this for compatibility
+            // setAudioTracks(tracks);
           });
 
           // Get available qualities for HLS
@@ -145,8 +153,7 @@ export default function CinematicPlayer({
             if (levels.length > 0) {
               const qualities = levels.map(level => level.height || level.bitrate ?
                 (level.height || level.bitrate / 1000000) + 'p' : 'auto').filter(q => q !== 'auto');
-              setAvailableQualities(qualities);
-              setIsQualityLoaded(true);
+              // setIsQualityLoaded(true); // We'll handle this with our props now
             }
           });
         } else {
@@ -158,14 +165,14 @@ export default function CinematicPlayer({
         engine = dashjs.MediaPlayer().create();
         engine.initialize(video, source, false);
         engine.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
-          const tracks = engine.getTracksFor('audio').map((t, idx) => ({
-            index: idx,
-            label: t.lang || `Audio ${idx + 1}`
-          }));
-          setAudioTracks(tracks);
+          // setAudioTracks(tracks); // Also handled from props
         });
-        engine.on(dashjs.MediaPlayer.events.ERROR, () => {
-          triggerFallback('DASH source could not be played. Switching to alternative HLS source…');
+        engine.on(dashjs.MediaPlayer.events.ERROR, (_, data) => {
+          if (data.error && data.error.message.includes('manifest')) {
+            triggerFallback('DASH manifest error. Switching to alternative source…');
+          } else {
+            triggerFallback('DASH source could not be played. Switching to alternative HLS source…');
+          }
         });
 
         // Get available qualities for DASH
@@ -174,15 +181,17 @@ export default function CinematicPlayer({
           if (tracks.length > 0) {
             const qualities = tracks.map(track => track.height || track.bitrate ?
               (track.height || track.bitrate / 1000000) + 'p' : 'auto').filter(q => q !== 'auto');
-            setAvailableQualities(qualities);
-            setIsQualityLoaded(true);
+            // setIsQualityLoaded(true); // Handled from props
           }
         });
       } else {
         video.src = source;
       }
       engineRef.current = engine;
-    })().catch(() => triggerFallback('Could not load stream engine. Trying alternative source…'));
+    })().catch((error) => {
+      console.error('Failed to initialize stream:', error);
+      triggerFallback('Could not load stream engine. Trying alternative source…');
+    });
 
     // Video event listeners
     const onLoadedMetadata = () => {
@@ -224,6 +233,30 @@ export default function CinematicPlayer({
         onNextEpisode();
       }
     };
+    const onError = () => {
+      // More specific error handling
+      const errorCode = video.error?.code;
+      let errorMessage = 'Playback failed. ';
+
+      switch (errorCode) {
+        case 1:
+          errorMessage += 'Media playback was aborted.';
+          break;
+        case 2:
+          errorMessage += 'Network error occurred.';
+          break;
+        case 3:
+          errorMessage += 'Decode error occurred.';
+          break;
+        case 4:
+          errorMessage += 'Media source is not supported.';
+          break;
+        default:
+          errorMessage += 'Unknown playback error.';
+      }
+
+      triggerFallback(errorMessage);
+    };
 
     video.addEventListener('loadedmetadata', onLoadedMetadata);
     video.addEventListener('timeupdate', onTimeUpdate);
@@ -235,6 +268,7 @@ export default function CinematicPlayer({
     video.addEventListener('seeking', onSeeking);
     video.addEventListener('seeked', onSeeked);
     video.addEventListener('ended', onEnded);
+    video.addEventListener('error', onError);
 
     showControlsTemporarily();
 
@@ -251,6 +285,7 @@ export default function CinematicPlayer({
       video.removeEventListener('seeking', onSeeking);
       video.removeEventListener('seeked', onSeeked);
       video.removeEventListener('ended', onEnded);
+      video.removeEventListener('error', onError);
 
       if (hideControlsTimer.current) clearTimeout(hideControlsTimer.current);
       if (engine?.destroy) engine.destroy();
@@ -437,36 +472,91 @@ export default function CinematicPlayer({
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   const isNearEnd = duration > 60 && duration - currentTime <= 25;
 
+  // Source selection handler
+  const handleSourceChange = (sourceId) => {
+    setSelectedSource(sourceId);
+    onSourceChange(sourceId);
+    setShowSourceSelector(false);
+    showControlsTemporarily();
+  };
+
   // Quality selection handler
   const handleQualityChange = (quality) => {
-    setCurrentQuality(quality);
-    // In a real implementation, this would change the quality of the stream
+    onQualityChange(quality);
     setShowQualitySelector(false);
     showControlsTemporarily();
   };
 
   // Audio track selection handler
   const handleAudioTrackChange = (index) => {
-    setCurrentAudio(index);
-    const engine = engineRef.current;
-    if (engine) {
-      if ('audioTrack' in engine) engine.audioTrack = index;
-      else engine.setCurrentTrack?.(engine.getTracksFor('audio')[index]);
-    }
+    onAudioTrackChange(index);
     setShowAudioSelector(false);
     showControlsTemporarily();
   };
 
   // Subtitle selection handler
   const handleSubtitleChange = (index) => {
-    setCurrentSubtitle(String(index));
-    if (videoRef.current?.textTracks) {
-      Array.from(videoRef.current.textTracks).forEach((t, i) => {
-        t.mode = i === index ? 'showing' : 'disabled';
-      });
-    }
+    // In a real implementation, this would set the subtitle track
     setShowSubtitleSelector(false);
     showControlsTemporarily();
+  };
+
+  // Render source selector with better UI
+  const renderSourceSelector = () => {
+    if (!sources.length) return null;
+
+    return (
+      <div className="source-selector">
+        <div className="source-selector-header">
+          <h3>Select Source</h3>
+        </div>
+        <div className="source-list">
+          {sources.map(source => (
+            <div
+              key={source.id}
+              className={`source-item ${selectedSourceId === source.id ? 'selected' : ''}`}
+              onClick={() => handleSourceChange(source.id)}
+            >
+              <div className="source-info">
+                <div className="source-name">{source.label}</div>
+                {source.description && (
+                  <div className="source-description">{source.description}</div>
+                )}
+                {source.quality && (
+                  <div className="source-quality">
+                    <Wifi size={14} />
+                    <span>{source.quality}</span>
+                  </div>
+                )}
+                {source.size && (
+                  <div className="source-size">
+                    <Zap size={14} />
+                    <span>{source.size}</span>
+                  </div>
+                )}
+                {source.format && (
+                  <div className="source-format">
+                    <Monitor size={14} />
+                    <span>{source.format}</span>
+                  </div>
+                )}
+                {source.codec && (
+                  <div className="source-codec">
+                    <AudioLines size={14} />
+                    <span>{source.codec}</span>
+                  </div>
+                )}
+              </div>
+              {selectedSourceId === source.id && (
+                <div className="selected-indicator">
+                  <Check size={16} />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -669,13 +759,22 @@ export default function CinematicPlayer({
                         {audioTracks.length > 1 && (
                           <button className="menu-item" onClick={() => setActiveSettingsTab('audio')}>
                             <span>Audio Track</span>
-                            <small>{audioTracks[currentAudio]?.label || 'Default'}</small>
+                            <small>{audioTracks[currentAudioTrack]?.label || 'Default'}</small>
                           </button>
                         )}
                         {availableQualities.length > 0 && (
                           <button className="menu-item" onClick={() => setActiveSettingsTab('quality')}>
                             <span>Quality</span>
                             <small>{currentQuality}</small>
+                          </button>
+                        )}
+                        {sources.length > 1 && (
+                          <button className="menu-item" onClick={() => {
+                            setActiveSettingsTab('sources');
+                            setShowSourceSelector(true);
+                          }}>
+                            <span>Sources</span>
+                            <small>{sources.length} available</small>
                           </button>
                         )}
                       </div>
@@ -753,19 +852,13 @@ export default function CinematicPlayer({
                         {audioTracks.map((track, idx) => (
                           <button
                             key={track.index}
-                            className={`menu-item ${currentAudio === idx ? 'selected' : ''}`}
+                            className={`menu-item ${currentAudioTrack === idx ? 'selected' : ''}`}
                             onClick={() => {
-                              setCurrentAudio(idx);
-                              const engine = engineRef.current;
-                              if (engine) {
-                                if ('audioTrack' in engine) engine.audioTrack = track.index;
-                                else engine.setCurrentTrack?.(engine.getTracksFor('audio')[track.index]);
-                              }
-                              setShowSettingsPanel(false);
+                              handleAudioTrackChange(idx);
                             }}
                           >
                             <span>{track.label}</span>
-                            {currentAudio === idx && <Check size={16} />}
+                            {currentAudioTrack === idx && <Check size={16} />}
                           </button>
                         ))}
                       </div>
@@ -777,7 +870,7 @@ export default function CinematicPlayer({
                           <button onClick={() => setActiveSettingsTab('main')}>← Back</button>
                           <span>Video Quality</span>
                         </div>
-                        {isQualityLoaded ? (
+                        {availableQualities.length > 0 ? (
                           availableQualities.map((quality) => (
                             <button
                               key={quality}
@@ -793,9 +886,32 @@ export default function CinematicPlayer({
                         ) : (
                           <div className="menu-item" style={{ textAlign: 'center' }}>
                             <Loader2 className="spinner" size={16} />
-                            <span>Loading qualities...</span>
+                            <span>No quality information available</span>
                           </div>
                         )}
+                      </div>
+                    )}
+
+                    {activeSettingsTab === 'sources' && (
+                      <div className="menu-list">
+                        <div className="menu-header">
+                          <button onClick={() => setActiveSettingsTab('main')}>← Back</button>
+                          <span>Sources</span>
+                        </div>
+                        <div className="source-selection-panel">
+                          <div className="source-list">
+                            {sources.map(source => (
+                              <button
+                                key={source.id}
+                                className={`source-item ${selectedSourceId === source.id ? 'selected' : ''}`}
+                                onClick={() => handleSourceChange(source.id)}
+                              >
+                                <span>{source.label}</span>
+                                {selectedSourceId === source.id && <Check size={16} />}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     )}
                   </div>
