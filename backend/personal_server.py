@@ -192,9 +192,23 @@ def resolve(request,subject_id,season,episode,quality='auto',source_id=None,down
 
 @app.get('/api/sources/{subject_id}')
 def sources(subject_id:str,request:Request,season:int=1,episode:int=1):
- if uses_vyla():return vyla.sources(subject_id,season,episode)
- s,data=source_payload(request,subject_id,season,episode)
- return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
+ try:
+  if uses_vyla():return vyla.sources(subject_id,season,episode)
+  s,data=source_payload(request,subject_id,season,episode)
+  return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
+ except Exception as e:
+  # If Vyla service is unavailable, provide fallback sources
+  if uses_vyla():
+   # Try to return basic sources even if Vyla service is down
+   try:
+    s,data=source_payload(request,subject_id,season,episode)
+    return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode),'vyla_fallback':True,'error':str(e)}
+   except Exception:
+    # Even basic sources failed, return minimal sources
+    return {'season':season,'episode':episode,'sources':[],'vyla_fallback':True,'error':f'Vyla service unavailable: {str(e)}'}
+  else:
+   s,data=source_payload(request,subject_id,season,episode)
+   return {'season':season,'episode':episode,'sources':describe_sources(data,season,episode)}
 
 @app.get('/api/stream/{subject_id}')
 def stream(subject_id:str,request:Request,season:int=1,episode:int=1,quality:str='auto',source_id:str=''):
